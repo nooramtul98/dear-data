@@ -31,7 +31,7 @@ void setup() {
 
   colours[0] = color(246, 213, 92);  
   colours[1] = color(180, 151, 231); 
-  colours[2] = color(123, 211, 137);
+  colours[2] = color(123, 211, 137); 
   colours[3] = color(167, 177, 194); 
   colours[4] = color(244, 162, 97);  
   colours[5] = color(239, 111, 108);  
@@ -52,5 +52,68 @@ void setup() {
       minsLasted = 1440 - m.minutes; 
     }
     m.setSize(minsLasted);
+  }
+}
+
+void loadMyData() {
+  table = loadTable(dataFile);
+  int number = 0;
+  for (int i = 0; i < table.getRowCount(); i++) {
+    TableRow row = table.getRow(i);
+    String date = "";
+    String time = "";
+    String moodName = "";
+    String cause = "";
+
+    for (int c = 0; c < table.getColumnCount(); c++) {
+      String cell = row.getString(c);
+      if (cell == null) continue;
+      cell = trim(cell);
+
+      if (date.equals("") && cell.indexOf('/') > 0) {
+        date = cell;
+      } else if (time.equals("") && cell.indexOf(':') > 0) {
+        time = cell;
+      } else if (moodName.equals("") && isMood(cell)) {
+        moodName = cell;
+        if (c + 1 < table.getColumnCount() && row.getString(c + 1) != null) {
+          cause = trim(row.getString(c + 1));
+        }
+      }
+    }
+
+    if (date.equals("") || time.equals("") || moodName.equals("")) continue;
+
+    number++;
+    moods.add(new Mood(number, date, time, moodName, cause));
+  }
+  println("Loaded " + moods.size() + " moods");
+}
+
+
+boolean isMood(String word) {
+  for (int i = 0; i < moodNames.length; i++) {
+    if (moodNames[i].equalsIgnoreCase(word)) return true;
+  }
+  return false;
+}
+
+
+void draw() {
+  background(bg);
+
+  drawAxes();
+
+  for (Mood m : moods) {
+    m.display();
+  }
+
+  drawKey();
+
+  for (Mood m : moods) {
+    if (m.isMouseOver()) {
+      m.showInfo();
+      break;
+    }
   }
 }
