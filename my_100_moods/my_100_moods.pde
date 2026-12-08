@@ -117,3 +117,39 @@ void draw() {
     }
   }
 }
+
+void drawAxes() {
+  // title
+  fill(textMain);
+  textAlign(LEFT, BASELINE);
+  textSize(30);
+  text("MY 100 MOODS", 40, 55);
+  textSize(13);
+  fill(textSoft);
+  text("13-29 OCTOBER 2026  //  EACH CIRCLE = ONE MOMENT I LOGGED HOW I FELT", 40, 82);
+
+  textSize(12);
+  textAlign(RIGHT, CENTER);
+  for (int h = 0; h <= 24; h += 6) {
+    float y = map(h * 60, 0, 1440, 110, 640);
+    stroke(gridLine);
+    strokeWeight(1);
+    line(110, y, 830, y);
+    noStroke();
+    fill(textSoft);
+    text(nf(h, 2) + ":00", 98, y);
+  }
+
+  textAlign(CENTER, TOP);
+  for (int d = 0; d <= 16; d++) {
+    float x = map(d, 0, 16, 120, 820);
+    stroke(gridLine, 120);
+    line(x, 110, x, 640);
+    noStroke();
+    fill(textSoft);
+    text(13 + d, x, 652);
+  }
+  fill(textMain);
+  textSize(13);
+  text("OCTOBER", 470, 678);
+}
