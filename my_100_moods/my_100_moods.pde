@@ -50,21 +50,24 @@ void setup() {
   loadMyData(); // reads CSV file and makes object on the mood for each of the entries
   
   // working out how long eaach mood lasted - until the next entry
+  // goes through each mood one by one and stores how many minutes one lasts
   for (int i = 0; i < moods.size(); i++) {
     Mood m = moods.get(i);
     int minsLasted;
+    // moves onto the next unless it is the last entry
     if (i < moods.size() - 1) {
       Mood next = moods.get(i + 1);
       minsLasted = (next.day * 1440 + next.minutes) - (m.day * 1440 + m.minutes);
     } else {
-      minsLasted = 1440 - m.minutes; 
+      minsLasted = 1440 - m.minutes; // last entry is valid until 12am
     }
-    m.setSize(minsLasted);
+    m.setSize(minsLasted); // makes circle bigger if the mood lasted longer than others
   }
 }
 
+// loads data and makes mood object for each row
 void loadMyData() {
-  table = loadTable(dataFile);
+  table = loadTable(dataFile); // CSV opened as a table 
   int number = 0;
   for (int i = 0; i < table.getRowCount(); i++) {
     TableRow row = table.getRow(i);
@@ -73,31 +76,31 @@ void loadMyData() {
     String moodName = "";
     String cause = "";
 
-    for (int c = 0; c < table.getColumnCount(); c++) {
+    for (int c = 0; c < table.getColumnCount(); c++) { // checks all cells in a row
       String cell = row.getString(c);
-      if (cell == null) continue;
+      if (cell == null) continue; // empty cells skipped
       cell = trim(cell);
 
-      if (date.equals("") && cell.indexOf('/') > 0) {
+      if (date.equals("") && cell.indexOf('/') > 0) { // date is has /
         date = cell;
-      } else if (time.equals("") && cell.indexOf(':') > 0) {
+      } else if (time.equals("") && cell.indexOf(':') > 0) { // time if has :
         time = cell;
-      } else if (moodName.equals("") && isMood(cell)) {
+      } else if (moodName.equals("") && isMood(cell)) { // matches a mood
         moodName = cell;
+        // cause is next to mood
         if (c + 1 < table.getColumnCount() && row.getString(c + 1) != null) {
           cause = trim(row.getString(c + 1));
         }
       }
     }
-
+    // skipping headers and empty rows
     if (date.equals("") || time.equals("") || moodName.equals("")) continue;
 
-    number++;
-    moods.add(new Mood(number, date, time, moodName, cause));
+    number++; // next entry
+    moods.add(new Mood(number, date, time, moodName, cause)); // create and add a new object
   }
-  println("Loaded " + moods.size() + " moods");
+  println("Loaded " + moods.size() + " moods"); // to check if it worked in console - "Loaded 100 moods"
 }
-
 
 boolean isMood(String word) {
   for (int i = 0; i < moodNames.length; i++) {
