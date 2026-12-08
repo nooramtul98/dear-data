@@ -210,12 +210,13 @@ void drawKey() {
   text("SPACE  = REPLAY", 890, 680);
 }
 
-
+// mood class , one object per entry (100)
 class Mood {
-  int number, day, minutes, type;
+  int number, day, minutes, type; // what mood?
   String date, time, name, cause;
-  float x, y, size;
+  float x, y, size; // where to draw data
 
+  // constructor runs once when each object is made
   Mood(int n, String d, String t, String moodName, String c) {
     number = n;
     date = d;
@@ -223,12 +224,15 @@ class Mood {
     name = moodName;
     cause = c;
 
+   // day
     String[] dateParts = split(d, '/');
     day = int(dateParts[0]) - 13;
 
+  // time
     String[] timeParts = split(t, ':');
     minutes = int(timeParts[0]) * 60 + int(timeParts[1]);
 
+  // finding out mood to select a colour 
     type = 0;
     for (int i = 0; i < moodNames.length; i++) {
       if (moodNames[i].equalsIgnoreCase(moodName)) {
@@ -236,35 +240,41 @@ class Mood {
       }
     }
 
+    // convertingg value range for position
     x = map(day, 0, 16, 120, 820);
     y = map(minutes, 0, 1440, 110, 640);
   }
 
   void setSize(int minsLasted) {
-    size = map(constrain(minsLasted, 15, 600), 15, 600, 20, 90);
+    size = map(constrain(minsLasted, 15, 600), 15, 600, 20, 90); // ensures circles aren't too tiny or large
   }
 
+  // circles grow from 0 (nothing) to 1 (full)
   void display() {
     float grow = constrain((frameCount - replayFrame - number * 3) / 15.0, 0, 1);
-    if (grow == 0) return;   // not its turn yet
+    if (grow == 0) return; 
 
     color c = colours[type];
     float s = size * grow;
 
+    // transparent to be able to see overlapping circles
     fill(c, 70);
     stroke(c);
     strokeWeight(1.5);
     ellipse(x, y, s, s);
 
+    // dot in middle of circle
     noStroke();
     fill(c);
     ellipse(x, y, 6 * grow, 6 * grow);
   }
 
+  // true if the mouse is 10 pixels away from centre of the circle
   boolean isMouseOver() {
     return dist(mouseX, mouseY, x, y) < 10;
   }
 
+  // box with info on entry
   void showInfo() {
     float bx = mouseX + 15;
     if (bx + 250 > width) {
@@ -280,7 +290,7 @@ class Mood {
     textAlign(LEFT, TOP);
     fill(textSoft);
     textSize(11);
-    text("#" + number + "  " + date + "  " + time, bx + 10, mouseY + 8);
+    text("#" + number + "  " + date + "  " + time, bx + 10, mouseY + 8); // joining the text
     fill(colours[type]);
     textSize(15);
     text(name.toUpperCase(), bx + 10, mouseY + 26);
