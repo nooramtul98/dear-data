@@ -93,10 +93,113 @@ void loadMyData() {
 }
 
 
-// checks if a word is one of my 7 moods
 boolean isMood(String word) {
   for (int i = 0; i < moodNames.length; i++) {
     if (moodNames[i].equalsIgnoreCase(word)) return true;
   }
   return false;
+}
+
+void draw() {
+  background(bg);
+
+  drawAxes();
+
+  for (Mood m : moods) {
+    m.display();
+  }
+
+  drawKey();
+
+  for (Mood m : moods) {
+    if (m.isMouseOver()) {
+      m.showInfo();
+      break;
+    }
+  }
+}
+
+
+void keyPressed() {
+  if (key == ' ') {
+    replayFrame = frameCount;   // start the animation again
+  }
+}
+
+
+void drawAxes() {
+  // title
+  fill(textMain);
+  textAlign(LEFT, BASELINE);
+  textSize(30);
+  text("MY 100 MOODS", 40, 55);
+  textSize(13);
+  fill(textSoft);
+  text("13-29 OCTOBER 2026  //  EACH CIRCLE = ONE MOMENT I LOGGED HOW I FELT", 40, 82);
+
+  textSize(12);
+  textAlign(RIGHT, CENTER);
+  for (int h = 0; h <= 24; h += 6) {
+    float y = map(h * 60, 0, 1440, 110, 640);
+    stroke(gridLine);
+    strokeWeight(1);
+    line(110, y, 830, y);
+    noStroke();
+    fill(textSoft);
+    text(nf(h, 2) + ":00", 98, y);
+  }
+
+  textAlign(CENTER, TOP);
+  for (int d = 0; d <= 16; d++) {
+    float x = map(d, 0, 16, 120, 820);
+    stroke(gridLine, 120);
+    line(x, 110, x, 640);
+    noStroke();
+    fill(textSoft);
+    text(13 + d, x, 652);
+  }
+  fill(textMain);
+  textSize(13);
+  text("OCTOBER", 470, 678);
+}
+
+
+void drawKey() {
+  // box
+  fill(panel);
+  stroke(gridLine);
+  strokeWeight(1);
+  rect(870, 95, 300, 615, 8);
+
+  fill(textMain);
+  noStroke();
+  textAlign(LEFT, TOP);
+  textSize(20);
+  text("KEY", 890, 110);
+
+  for (int i = 0; i < moodNames.length; i++) {
+    float ky = 150 + i * 62;
+
+    fill(colours[i], 110);
+    stroke(colours[i]);
+    strokeWeight(1.5);
+    ellipse(902, ky + 8, 18, 18);
+
+    noStroke();
+    fill(colours[i]);
+    textSize(14);
+    text(moodNames[i].toUpperCase(), 922, ky);
+
+    fill(textSoft);
+    textSize(11);
+    text(reasons[i], 922, ky + 21, 238, 36);
+  }
+
+  fill(textMain);
+  textSize(11);
+  text("BIGGER = FELT IT FOR LONGER", 890, 600);
+  text("ACROSS = DATE", 890, 620);
+  text("DOWN   = TIME OF DAY", 890, 640);
+  text("HOVER  = SEE THE CAUSE", 890, 660);
+  text("SPACE  = REPLAY", 890, 680);
 }
