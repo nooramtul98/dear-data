@@ -1,4 +1,4 @@
-String dataFile = "Dear Data 100.csv";  
+String dataFile = "Dear Data 100.csv";   // my data file (in the data folder)
 
 Table table;
 ArrayList<Mood> moods = new ArrayList<Mood>();
@@ -18,6 +18,8 @@ String[] reasons = {
 color[] colours = new color[7];
 color bg, panel, textMain, textSoft, gridLine;
 PFont font;
+int replayFrame = 0;
+
 
 void setup() {
   size(1200, 750);
@@ -29,13 +31,13 @@ void setup() {
   textSoft = color(150, 155, 172);
   gridLine = color(48, 52, 66);
 
-  colours[0] = color(246, 213, 92);  
-  colours[1] = color(180, 151, 231); 
-  colours[2] = color(123, 211, 137); 
-  colours[3] = color(167, 177, 194); 
-  colours[4] = color(244, 162, 97);  
+  colours[0] = color(246, 213, 92);   
+  colours[1] = color(180, 151, 231);  
+  colours[2] = color(123, 211, 137);  
+  colours[3] = color(167, 177, 194);  
+  colours[4] = color(244, 162, 97);   
   colours[5] = color(239, 111, 108);  
-  colours[6] = color(93, 173, 226);
+  colours[6] = color(93, 173, 226);   
 
   font = createFont("OCR A Extended", 32);
   textFont(font);
@@ -53,103 +55,4 @@ void setup() {
     }
     m.setSize(minsLasted);
   }
-}
-
-void loadMyData() {
-  table = loadTable(dataFile);
-  int number = 0;
-  for (int i = 0; i < table.getRowCount(); i++) {
-    TableRow row = table.getRow(i);
-    String date = "";
-    String time = "";
-    String moodName = "";
-    String cause = "";
-
-    for (int c = 0; c < table.getColumnCount(); c++) {
-      String cell = row.getString(c);
-      if (cell == null) continue;
-      cell = trim(cell);
-
-      if (date.equals("") && cell.indexOf('/') > 0) {
-        date = cell;
-      } else if (time.equals("") && cell.indexOf(':') > 0) {
-        time = cell;
-      } else if (moodName.equals("") && isMood(cell)) {
-        moodName = cell;
-        if (c + 1 < table.getColumnCount() && row.getString(c + 1) != null) {
-          cause = trim(row.getString(c + 1));
-        }
-      }
-    }
-
-    if (date.equals("") || time.equals("") || moodName.equals("")) continue;
-
-    number++;
-    moods.add(new Mood(number, date, time, moodName, cause));
-  }
-  println("Loaded " + moods.size() + " moods");
-}
-
-
-boolean isMood(String word) {
-  for (int i = 0; i < moodNames.length; i++) {
-    if (moodNames[i].equalsIgnoreCase(word)) return true;
-  }
-  return false;
-}
-
-
-void draw() {
-  background(bg);
-
-  drawAxes();
-
-  for (Mood m : moods) {
-    m.display();
-  }
-
-  drawKey();
-
-  for (Mood m : moods) {
-    if (m.isMouseOver()) {
-      m.showInfo();
-      break;
-    }
-  }
-}
-
-void drawAxes() {
-  // title
-  fill(textMain);
-  textAlign(LEFT, BASELINE);
-  textSize(30);
-  text("MY 100 MOODS", 40, 55);
-  textSize(13);
-  fill(textSoft);
-  text("13-29 OCTOBER 2026  //  EACH CIRCLE = ONE MOMENT I LOGGED HOW I FELT", 40, 82);
-
-  textSize(12);
-  textAlign(RIGHT, CENTER);
-  for (int h = 0; h <= 24; h += 6) {
-    float y = map(h * 60, 0, 1440, 110, 640);
-    stroke(gridLine);
-    strokeWeight(1);
-    line(110, y, 830, y);
-    noStroke();
-    fill(textSoft);
-    text(nf(h, 2) + ":00", 98, y);
-  }
-
-  textAlign(CENTER, TOP);
-  for (int d = 0; d <= 16; d++) {
-    float x = map(d, 0, 16, 120, 820);
-    stroke(gridLine, 120);
-    line(x, 110, x, 640);
-    noStroke();
-    fill(textSoft);
-    text(13 + d, x, 652);
-  }
-  fill(textMain);
-  textSize(13);
-  text("OCTOBER", 470, 678);
 }
