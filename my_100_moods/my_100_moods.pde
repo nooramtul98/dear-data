@@ -1,10 +1,13 @@
-String dataFile = "Dear Data 100.csv";   // my data file (in the data folder)
+// Representing my 100 moods between 13th and 29th October 2026
+
+String dataFile = "Dear Data 100.csv"; // the data file
 
 Table table;
 ArrayList<Mood> moods = new ArrayList<Mood>();
 
 String[] moodNames = {"Happy", "Excited", "Calm", "Tired", "Bored", "Irritated", "Sad"};
 
+// reasons from spreadsheet for moods
 String[] reasons = {
   "friends, family, understanding my lectures",
   "good grade, going out, events, food",
@@ -15,10 +18,11 @@ String[] reasons = {
   "hurt by something, feeling unwell, wanting to go home"
 };
 
+
 color[] colours = new color[7];
 color bg, panel, textMain, textSoft, gridLine;
 PFont font;
-int replayFrame = 0;
+int replayFrame = 0; // circles start to appear 
 
 
 void setup() {
