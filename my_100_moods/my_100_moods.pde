@@ -102,6 +102,7 @@ void loadMyData() {
   println("Loaded " + moods.size() + " moods"); // to check if it worked in console - "Loaded 100 moods"
 }
 
+// checking if a word is one of the seven moods
 boolean isMood(String word) {
   for (int i = 0; i < moodNames.length; i++) {
     if (moodNames[i].equalsIgnoreCase(word)) return true;
@@ -111,16 +112,12 @@ boolean isMood(String word) {
 
 void draw() {
   background(bg);
-
-  drawAxes();
-
-  for (Mood m : moods) {
+  drawAxes(); 
+  for (Mood m : moods) { // draws every circle (moods)
     m.display();
   }
-
-  drawKey();
-
-  for (Mood m : moods) {
+  drawKey(); // key to understand the moods
+  for (Mood m : moods) { // details of cirrcles 
     if (m.isMouseOver()) {
       m.showInfo();
       break;
@@ -128,13 +125,12 @@ void draw() {
   }
 }
 
-
+// animation starts again if space is pressed
 void keyPressed() {
   if (key == ' ') {
     replayFrame = frameCount;  
   }
 }
-
 
 void drawAxes() {
   // title
@@ -145,7 +141,7 @@ void drawAxes() {
   textSize(13);
   fill(textSoft);
   text("13-29 OCTOBER 2026  //  EACH CIRCLE = ONE MOMENT I LOGGED HOW I FELT", 40, 82);
-
+  // times on the side
   textSize(12);
   textAlign(RIGHT, CENTER);
   for (int h = 0; h <= 24; h += 6) {
@@ -157,7 +153,7 @@ void drawAxes() {
     fill(textSoft);
     text(nf(h, 2) + ":00", 98, y);
   }
-
+  // line for each day with the date
   textAlign(CENTER, TOP);
   for (int d = 0; d <= 16; d++) {
     float x = map(d, 0, 16, 120, 820);
@@ -172,9 +168,8 @@ void drawAxes() {
   text("OCTOBER", 470, 678);
 }
 
-
+// key box on the right side
 void drawKey() {
-  // box
   fill(panel);
   stroke(gridLine);
   strokeWeight(1);
@@ -186,10 +181,11 @@ void drawKey() {
   textSize(20);
   text("KEY", 890, 110);
 
+  // including the moods with their reasons in the appropriate colour
   for (int i = 0; i < moodNames.length; i++) {
     float ky = 150 + i * 62;
 
-    fill(colours[i], 110);
+    fill(colours[i], 110); // circles are see-through
     stroke(colours[i]);
     strokeWeight(1.5);
     ellipse(902, ky + 8, 18, 18);
@@ -204,6 +200,7 @@ void drawKey() {
     text(reasons[i], 922, ky + 21, 238, 36);
   }
 
+  // how to read the data
   fill(textMain);
   textSize(11);
   text("BIGGER = FELT IT FOR LONGER", 890, 600);
@@ -212,6 +209,7 @@ void drawKey() {
   text("HOVER  = SEE THE CAUSE", 890, 660);
   text("SPACE  = REPLAY", 890, 680);
 }
+
 
 class Mood {
   int number, day, minutes, type;
