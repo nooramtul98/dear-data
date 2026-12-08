@@ -56,3 +56,47 @@ void setup() {
     m.setSize(minsLasted);
   }
 }
+
+void loadMyData() {
+  table = loadTable(dataFile);
+  int number = 0;
+  for (int i = 0; i < table.getRowCount(); i++) {
+    TableRow row = table.getRow(i);
+    String date = "";
+    String time = "";
+    String moodName = "";
+    String cause = "";
+
+    for (int c = 0; c < table.getColumnCount(); c++) {
+      String cell = row.getString(c);
+      if (cell == null) continue;
+      cell = trim(cell);
+
+      if (date.equals("") && cell.indexOf('/') > 0) {
+        date = cell;
+      } else if (time.equals("") && cell.indexOf(':') > 0) {
+        time = cell;
+      } else if (moodName.equals("") && isMood(cell)) {
+        moodName = cell;
+        if (c + 1 < table.getColumnCount() && row.getString(c + 1) != null) {
+          cause = trim(row.getString(c + 1));
+        }
+      }
+    }
+
+    if (date.equals("") || time.equals("") || moodName.equals("")) continue;
+
+    number++;
+    moods.add(new Mood(number, date, time, moodName, cause));
+  }
+  println("Loaded " + moods.size() + " moods");
+}
+
+
+// checks if a word is one of my 7 moods
+boolean isMood(String word) {
+  for (int i = 0; i < moodNames.length; i++) {
+    if (moodNames[i].equalsIgnoreCase(word)) return true;
+  }
+  return false;
+}
