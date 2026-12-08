@@ -122,7 +122,7 @@ void draw() {
 
 void keyPressed() {
   if (key == ' ') {
-    replayFrame = frameCount;   // start the animation again
+    replayFrame = frameCount;  
   }
 }
 
@@ -202,4 +202,83 @@ void drawKey() {
   text("DOWN   = TIME OF DAY", 890, 640);
   text("HOVER  = SEE THE CAUSE", 890, 660);
   text("SPACE  = REPLAY", 890, 680);
+}
+
+class Mood {
+  int number, day, minutes, type;
+  String date, time, name, cause;
+  float x, y, size;
+
+  Mood(int n, String d, String t, String moodName, String c) {
+    number = n;
+    date = d;
+    time = t;
+    name = moodName;
+    cause = c;
+
+    String[] dateParts = split(d, '/');
+    day = int(dateParts[0]) - 13;
+
+    String[] timeParts = split(t, ':');
+    minutes = int(timeParts[0]) * 60 + int(timeParts[1]);
+
+    type = 0;
+    for (int i = 0; i < moodNames.length; i++) {
+      if (moodNames[i].equalsIgnoreCase(moodName)) {
+        type = i;
+      }
+    }
+
+    x = map(day, 0, 16, 120, 820);
+    y = map(minutes, 0, 1440, 110, 640);
+  }
+
+  void setSize(int minsLasted) {
+    size = map(constrain(minsLasted, 15, 600), 15, 600, 20, 90);
+  }
+
+  void display() {
+    float grow = constrain((frameCount - replayFrame - number * 3) / 15.0, 0, 1);
+    if (grow == 0) return;   // not its turn yet
+
+    color c = colours[type];
+    float s = size * grow;
+
+    fill(c, 70);
+    stroke(c);
+    strokeWeight(1.5);
+    ellipse(x, y, s, s);
+
+    noStroke();
+    fill(c);
+    ellipse(x, y, 6 * grow, 6 * grow);
+  }
+
+  boolean isMouseOver() {
+    return dist(mouseX, mouseY, x, y) < 10;
+  }
+
+  void showInfo() {
+    float bx = mouseX + 15;
+    if (bx + 250 > width) {
+      bx = mouseX - 265;   
+    }
+
+    fill(panel);
+    stroke(colours[type]);
+    strokeWeight(2);
+    rect(bx, mouseY, 250, 72, 6);
+
+    noStroke();
+    textAlign(LEFT, TOP);
+    fill(textSoft);
+    textSize(11);
+    text("#" + number + "  " + date + "  " + time, bx + 10, mouseY + 8);
+    fill(colours[type]);
+    textSize(15);
+    text(name.toUpperCase(), bx + 10, mouseY + 26);
+    fill(textMain);
+    textSize(12);
+    text(cause, bx + 10, mouseY + 48);
+  }
 }
