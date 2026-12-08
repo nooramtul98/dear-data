@@ -9,13 +9,13 @@ String[] moodNames = {"Happy", "Excited", "Calm", "Tired", "Bored", "Irritated",
 
 // reasons from spreadsheet for moods
 String[] reasons = {
-  "friends, family, understanding my lectures",
-  "good grade, going out, events, food",
-  "relaxed, alone, peace",
-  "after a long day, lack of sleep",
-  "in a lecture, long journey home, waiting, at work",
-  "hungry, annoyed, train delays, headache",
-  "hurt by something, feeling unwell, wanting to go home"
+  "friends, family, understanding my lectures", // reasons for happy
+  "good grade, going out, events, food", // reasons for excited
+  "relaxed, alone, peace", // reasons for calm
+  "after a long day, lack of sleep", // reasons for tired
+  "in a lecture, long journey home, waiting, at work", // reasons for bored
+  "hungry, annoyed, train delays, headache", // reasons for irritated
+  "hurt by something, feeling unwell, wanting to go home" // reasons for sad
 };
 
 
@@ -26,28 +26,30 @@ int replayFrame = 0; // circles start to appear
 
 
 void setup() {
-  size(1200, 750);
-  smooth(8);
+  size(1200, 750); // size of window, width and height
+  smooth(8); // quality level
 
-  bg       = color(20, 22, 30);
-  panel    = color(30, 33, 44);
-  textMain = color(235, 236, 240);
-  textSoft = color(150, 155, 172);
-  gridLine = color(48, 52, 66);
+// theme colours
+  bg       = color(20, 22, 30); // navy background
+  panel    = color(30, 33, 44); // key and hover box
+  textMain = color(235, 236, 240); // titles and text
+  textSoft = color(150, 155, 172); // less important text
+  gridLine = color(48, 52, 66); // grid lines
 
-  colours[0] = color(246, 213, 92);   
-  colours[1] = color(180, 151, 231);  
-  colours[2] = color(123, 211, 137);  
-  colours[3] = color(167, 177, 194);  
-  colours[4] = color(244, 162, 97);   
-  colours[5] = color(239, 111, 108);  
-  colours[6] = color(93, 173, 226);   
+  colours[0] = color(246, 213, 92); // happy - yellow
+  colours[1] = color(180, 151, 231); // excited - purple
+  colours[2] = color(123, 211, 137); // calm - green
+  colours[3] = color(167, 177, 194); //` tired - grey
+  colours[4] = color(244, 162, 97); // bored - orange 
+  colours[5] = color(239, 111, 108); // irritated - red
+  colours[6] = color(93, 173, 226); // sad - blue
 
-  font = createFont("OCR A Extended", 32);
+  font = createFont("OCR A Extended", 32); // robotic font
   textFont(font);
 
-  loadMyData();
-
+  loadMyData(); // reads CSV file and makes object on the mood for each of the entries
+  
+  // working out how long eaach mood lasted - until the next entry
   for (int i = 0; i < moods.size(); i++) {
     Mood m = moods.get(i);
     int minsLasted;
