@@ -39,7 +39,7 @@ void setup() {
   colours[0] = color(246, 213, 92); // happy - yellow
   colours[1] = color(180, 151, 231); // excited - purple
   colours[2] = color(123, 211, 137); // calm - green
-  colours[3] = color(167, 177, 194); //` tired - grey
+  colours[3] = color(167, 177, 194); // tired - grey
   colours[4] = color(244, 162, 97); // bored - orange 
   colours[5] = color(239, 111, 108); // irritated - red
   colours[6] = color(93, 173, 226); // sad - blue
@@ -49,7 +49,7 @@ void setup() {
 
   loadMyData(); // reads CSV file and makes object on the mood for each of the entries
   
-  // working out how long eaach mood lasted - until the next entry
+  // working out how long each mood lasted - until the next entry
   // goes through each mood one by one and stores how many minutes one lasts
   for (int i = 0; i < moods.size(); i++) {
     Mood m = moods.get(i);
@@ -67,47 +67,23 @@ void setup() {
 
 // loads data and makes mood object for each row
 void loadMyData() {
-  table = loadTable(dataFile); // CSV opened as a table 
-  int number = 0;
+  table = loadTable(dataFile, "header"); // CSV opened as a table, first row is heading so skipped
+
   for (int i = 0; i < table.getRowCount(); i++) {
     TableRow row = table.getRow(i);
-    String date = "";
-    String time = "";
-    String moodName = "";
-    String cause = "";
+    
+    int number = row.getInt(0);
+    String date = row.getString(1);
+    String time = row.getString(2);
+    String moodName = row.getString(3);
+    String cause = row.getString(4);
+    
+    if (date == null || time == null || moodName == null) continue;
+    if (cause == null) cause = "";
 
-    for (int c = 0; c < table.getColumnCount(); c++) { // checks all cells in a row
-      String cell = row.getString(c);
-      if (cell == null) continue; // empty cells skipped
-      cell = trim(cell);
-
-      if (date.equals("") && cell.indexOf('/') > 0) { // date is has /
-        date = cell;
-      } else if (time.equals("") && cell.indexOf(':') > 0) { // time if has :
-        time = cell;
-      } else if (moodName.equals("") && isMood(cell)) { // matches a mood
-        moodName = cell;
-        // cause is next to mood
-        if (c + 1 < table.getColumnCount() && row.getString(c + 1) != null) {
-          cause = trim(row.getString(c + 1));
-        }
-      }
-    }
-    // skipping headers and empty rows
-    if (date.equals("") || time.equals("") || moodName.equals("")) continue;
-
-    number++; // next entry
-    moods.add(new Mood(number, date, time, moodName, cause)); // create and add a new object
+    moods.add(new Mood(number, trim(date), trim(time), trim(moodName), trim(cause))); // create and add a new object
   }
   println("Loaded " + moods.size() + " moods"); // to check if it worked in console - "Loaded 100 moods"
-}
-
-// checking if a word is one of the seven moods
-boolean isMood(String word) {
-  for (int i = 0; i < moodNames.length; i++) {
-    if (moodNames[i].equalsIgnoreCase(word)) return true;
-  }
-  return false;
 }
 
 void draw() {
@@ -117,7 +93,7 @@ void draw() {
     m.display();
   }
   drawKey(); // key to understand the moods
-  for (Mood m : moods) { // details of cirrcles 
+  for (Mood m : moods) { // details of circles 
     if (m.isMouseOver()) {
       m.showInfo();
       break;
@@ -240,7 +216,7 @@ class Mood {
       }
     }
 
-    // convertingg value range for position
+    // converting value range for position
     x = map(day, 0, 16, 120, 820);
     y = map(minutes, 0, 1440, 110, 640);
   }
